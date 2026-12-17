@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Fotochaos naar Fotoboek</title>
+<meta name="description" content="De stap-voor-stap gids waarmee je duizenden foto's op je telefoon omtovert tot een prachtig fotoboek. In één weekend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EF; --paper:#FFFFFF; --ink:#2B2420; --soft:#6B5E55;
+    --accent:#C8664A; --accent-dark:#A9503A; --sage:#E7EDE4; --line:#EADFD3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:16px 30px;border-radius:999px;transition:background .2s,transform .2s}
+  a.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:600;color:var(--accent)}
+
+  /* hero */
+  header{padding:80px 0 72px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(36px,5vw,56px);margin:14px 0 20px}
+  .hero p.lead{font-size:19px;color:var(--soft);max-width:520px;margin-bottom:32px}
+  .hero small{display:block;margin-top:14px;color:var(--soft);font-size:14px}
+  .stack{position:relative;height:340px}
+  .photo{position:absolute;width:170px;height:200px;background:var(--paper);border-radius:6px;padding:10px 10px 34px;box-shadow:0 10px 30px rgba(60,40,30,.13)}
+  .photo div{width:100%;height:100%;border-radius:3px}
+  .p1{left:0;top:40px;transform:rotate(-9deg)} .p1 div{background:linear-gradient(135deg,#F2C4A8,#E59A7C)}
+  .p2{left:110px;top:0;transform:rotate(5deg)} .p2 div{background:linear-gradient(135deg,#BFD3C1,#8FB09A)}
+  .p3{left:60px;top:150px;transform:rotate(-2deg)} .p3 div{background:linear-gradient(135deg,#F5DDA8,#E6B961)}
+  .p4{left:200px;top:120px;transform:rotate(11deg)} .p4 div{background:linear-gradient(135deg,#C9D6EA,#93A9CF)}
+  .book{position:absolute;right:0;bottom:0;width:150px;height:190px;background:var(--accent);border-radius:4px 10px 10px 4px;box-shadow:0 14px 34px rgba(60,40,30,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Fraunces,serif;font-size:20px;text-align:center;padding:16px;border-left:8px solid var(--accent-dark)}
+
+  section{padding:80px 0}
+  .center{text-align:center;max-width:680px;margin:0 auto}
+  .center h2{font-size:clamp(28px,3.6vw,40px);margin:12px 0 16px}
+  .center p{color:var(--soft)}
+
+  /* pain */
+  .pain{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .quote{background:var(--cream);border-radius:16px;padding:26px;font-family:Fraunces,serif;font-size:19px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .step .n{width:38px;height:38px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:16px}
+  .step h3{font-size:20px;margin-bottom:8px}
+  .step p{color:var(--soft);font-size:15px}
+
+  /* offer */
+  .offer{background:var(--sage)}
+  .card{background:var(--paper);border-radius:24px;max-width:620px;margin:40px auto 0;padding:44px;box-shadow:0 12px 40px rgba(60,40,30,.08)}
+  .card ul{list-style:none;margin:0 0 30px}
+  .card li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
+  .card li:before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+  .price{font-family:Fraunces,serif;font-size:48px;margin-bottom:4px}
+  .price-note{color:var(--soft);font-size:14px;margin-bottom:24px}
+
+  /* faq */
+  details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;max-width:720px;margin-left:auto;margin-right:auto}
+  summary{font-weight:600;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--accent);font-size:22px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{margin-top:12px;color:var(--soft)}
+
+  footer{padding:40px 0;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .stack{height:300px;max-width:380px}
+    .quotes{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} .card{padding:30px 24px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Digitale gids · Direct te downloaden</span>
+      <h1>Van fotochaos naar fotoboek, in één weekend</h1>
+      <p class="lead">Duizenden foto's op je telefoon, en nog steeds geen fotoboek van die mooie vakantie? Met deze stap-voor-stap gids maak je eindelijk orde. Zonder stress en zonder dat je er weken mee bezig bent.</p>
+      <a class="btn" href="#aanbod">Ja, ik wil orde in mijn foto's</a>
+      <small>Werkt met iPhone én Android · Voor elk fotoboekmerk</small>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="photo p1"><div></div></div>
+      <div class="photo p2"><div></div></div>
+      <div class="photo p3"><div></div></div>
+      <div class="photo p4"><div></div></div>
+      <div class="book">Ons jaar</div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Herkenbaar?</span>
+      <h2>Je wíl het wel, maar je begint er niet aan</h2>
+      <p>Het probleem is niet dat je geen tijd hebt. Het probleem is dat je niet weet waar je moet beginnen.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote">"Mijn telefoon zegt dat de opslag vol is. Alweer."</div>
+      <div class="quote">"Ik ga écht een fotoboek maken van de kinderen. Volgend jaar."</div>
+      <div class="quote">"Ik open de app, zie 14.000 foto's en klik hem weer weg."</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Zo werkt het</span>
+      <h2>Vier stappen, één mooi resultaat</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Opruimen</h3><p>Dubbele foto's, screenshots en mislukte kiekjes in een paar minuten weg.</p></div>
+      <div class="step"><div class="n">2</div><h3>Selecteren</h3><p>Een simpel systeem om snel je mooiste momenten te kiezen, zonder twijfelen.</p></div>
+      <div class="step"><div class="n">3</div><h3>Ordenen</h3><p>Een vaste mappenstructuur, zodat het daarna ook opgeruimd blijft.</p></div>
+      <div class="step"><div class="n">4</div><h3>Fotoboek maken</h3><p>Kant-en-klare indelingen per thema: vakantie, jaarboek, kinderen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="aanbod">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Het aanbod</span>
+      <h2>De Fotochaos-gids</h2>
+      <p>Alles wat je nodig hebt om dit weekend nog te beginnen.</p>
+    </div>
+    <div class="card">
+      <ul>
+        <li>Stap-voor-stap gids (PDF) voor iPhone en Android</li>
+        <li>Checklist "Opruimen in 30 minuten"</li>
+        <li>Weekendplanning: wat je op zaterdag en zondag doet</li>
+        <li>Indelingsschema's voor 3 soorten fotoboeken</li>
+        <li>Direct downloaden na aankoop</li>
+      </ul>
+      <div class="price">€ 17</div>
+      <div class="price-note">Eenmalig · Geen abonnement</div>
+      <a class="btn" href="#">Bestel de gids</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center" style="margin-bottom:36px">
+      <span class="eyebrow">Veelgestelde vragen</span>
+      <h2>Goed om te weten</h2>
+    </div>
+    <details><summary>Moet ik handig zijn met technologie?</summary><p>Nee. Alles wordt stap voor stap uitgelegd, met duidelijke voorbeelden voor iPhone en Android.</p></details>
+    <details><summary>Welk fotoboekmerk moet ik gebruiken?</summary><p>Dat maakt niet uit. De gids werkt met elk merk; je kiest zelf waar je je boek laat drukken.</p></details>
+    <details><summary>Hoeveel tijd kost het echt?</summary><p>De gids is opgezet voor één weekend. Je kunt het ook verspreiden over een paar avonden.</p></details>
+    <details><summary>Hoe ontvang ik de gids?</summary><p>Direct na je bestelling krijg je een downloadlink in je mailbox.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Fotochaos-gids</div>
+</footer>
+
+</body>
+</html>

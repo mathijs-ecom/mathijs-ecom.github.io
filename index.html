@@ -4,6 +4,353 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Van Fotochaos naar Fotoboek</title>
+<meta name="description" content="Een stap-voor-stap gids waarmee je in één weekend van duizenden foto's op je telefoon naar een besteld fotoboek gaat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mist:#EEF1F6;
+    --paper:#FFFFFF;
+    --ink:#1C2541;
+    --ink-soft:#4B5675;
+    --cloth:#2C4A8C;
+    --cloth-deep:#1F3668;
+    --heart:#EF476F;
+    --sun:#FFD166;
+    --line:#D6DCE8;
+    --font:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--font);font-optical-sizing:auto;background:var(--mist);color:var(--ink);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--heart);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-weight:750;font-stretch:80%;letter-spacing:-.02em;line-height:1.02}
+  h2{font-size:clamp(34px,4.6vw,58px);max-width:16ch}
+  p{max-width:60ch}
+  .lead{color:var(--ink-soft);font-size:20px}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--heart);color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:16px 28px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 6px 0 #C7325A}
+  .btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #C7325A}
+  .btn:active{transform:translateY(6px);box-shadow:0 0 0 #C7325A}
+  .btn svg{width:18px;height:18px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 96px}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;font-weight:650}
+  .nav a.small{font-weight:500;color:var(--ink-soft);text-decoration:none}
+  .nav a.small:hover{color:var(--ink)}
+  .logo{display:flex;align-items:center;gap:10px;font-stretch:85%;font-size:20px}
+  .logo i{width:22px;height:22px;border-radius:5px;background:var(--cloth);position:relative;display:block}
+  .logo i::after{content:"";position:absolute;inset:5px 5px 5px 9px;background:var(--heart);border-radius:2px}
+
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{font-size:clamp(44px,6.4vw,92px);font-stretch:75%;font-weight:800;letter-spacing:-.035em;line-height:.92;margin-bottom:28px}
+  .hero h1 .count{display:block;font-variant-numeric:tabular-nums;color:var(--cloth)}
+  .hero .lead{margin-bottom:36px}
+  .hero-meta{margin-top:22px;color:var(--ink-soft);font-size:15px}
+
+  /* phone */
+  .phone{justify-self:center;width:min(380px,100%);background:var(--ink);border-radius:46px;padding:14px;box-shadow:0 40px 80px -30px rgba(28,37,65,.55)}
+  .screen{background:var(--paper);border-radius:34px;overflow:hidden;padding:20px 16px 16px}
+  .screen-top{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 14px}
+  .screen-top b{font-size:22px;font-stretch:85%}
+  .screen-top span{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .roll{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+  .t{aspect-ratio:1;border-radius:3px;position:relative;transition:opacity .6s ease, transform .6s cubic-bezier(.5,0,.2,1), filter .6s ease}
+  .t.shot{background:#F1F3F8 !important;border:1px solid var(--line)}
+  .t.shot::before,.t.shot::after{content:"";position:absolute;left:18%;right:18%;height:3px;border-radius:2px;background:#C9D0DF}
+  .t.shot::before{top:30%}.t.shot::after{top:52%;right:40%}
+  .t.gone{opacity:0;transform:scale(.4)}
+  .t.dim{opacity:.28;filter:grayscale(1)}
+  .t .h{position:absolute;right:3px;bottom:3px;width:12px;height:12px;opacity:0;transform:scale(.2);transition:opacity .35s ease, transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .t.fav .h{opacity:1;transform:scale(1)}
+  .screen-bar{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--ink-soft);min-height:36px}
+  .replay{white-space:nowrap;flex:none;font:inherit;font-weight:600;font-size:14px;background:var(--mist);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .replay:hover{background:var(--line)}
+
+  /* ---------- chat ---------- */
+  .recog{background:var(--paper);padding:110px 0}
+  .recog-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+  .recog h2{margin-bottom:22px}
+  .chat{display:flex;flex-direction:column;gap:12px;max-width:440px}
+  .bubble{background:var(--mist);padding:14px 18px;border-radius:20px 20px 20px 6px;font-size:18px;max-width:34ch;line-height:1.4}
+  .bubble.me{align-self:flex-end;background:var(--cloth);color:#fff;border-radius:20px 20px 6px 20px}
+  .notice{display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;padding:14px 18px;border-radius:18px;font-size:16px;margin-bottom:8px}
+  .notice svg{flex:none;width:28px;height:28px}
+  .notice small{display:block;color:#AEB8D3;font-size:14px}
+
+  /* ---------- method ---------- */
+  .method{padding:120px 0}
+  .method h2{margin-bottom:18px}
+  .method .lead{margin-bottom:64px}
+  .funnel{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink)}
+  .funnel li{padding:28px 24px 0 0}
+  .funnel .num{font-size:clamp(40px,4.6vw,64px);font-weight:800;font-stretch:75%;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--cloth)}
+  .funnel .unit{display:block;font-size:15px;color:var(--ink-soft);margin:6px 0 22px}
+  .funnel h3{font-size:24px;margin-bottom:8px}
+  .funnel p{font-size:16px;color:var(--ink-soft)}
+  .funnel li:last-child .num{color:var(--heart)}
+  .note{margin-top:40px;font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- weekend ---------- */
+  .weekend{background:var(--ink);color:#fff;padding:110px 0}
+  .weekend h2{margin-bottom:56px;max-width:20ch}
+  .days{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .day{border-radius:28px;background:#253058;padding:32px}
+  .day h3{font-size:30px;margin-bottom:24px}
+  .slot{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-top:1px solid #36437A}
+  .slot b{font-weight:600;color:var(--sun);font-variant-numeric:tabular-nums}
+  .slot span{color:#DCE2F2}
+
+  /* ---------- offer ---------- */
+  .offer{padding:120px 0}
+  .offer-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+  .book{aspect-ratio:3/3.6;max-width:400px;width:100%;justify-self:center;background:var(--cloth);border-radius:6px 18px 18px 6px;position:relative;box-shadow:inset 18px 0 0 var(--cloth-deep), 22px 26px 0 -6px var(--line), 0 40px 60px -30px rgba(28,37,65,.6);color:#fff;padding:48px 40px 40px 58px;display:flex;flex-direction:column;justify-content:space-between}
+  .book-title{font-size:clamp(34px,3.8vw,48px);font-weight:800;font-stretch:75%;line-height:.95;letter-spacing:-.03em}
+  .book-photo{height:42%;border-radius:4px;background:linear-gradient(160deg,#FFD166 0%,#F78C6B 45%,#EF476F 100%);position:relative;overflow:hidden}
+  .book-photo::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;background:#1F3668;border-radius:50% 50% 0 0}
+  .book small{font-size:15px;color:#C7D3EE}
+  .offer h2{margin-bottom:22px}
+  .includes{list-style:none;margin:28px 0 36px}
+  .includes li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .includes svg{width:20px;height:20px;margin-top:4px}
+  .buy{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .price{font-size:56px;font-weight:800;font-stretch:75%;letter-spacing:-.03em;line-height:1}
+  .price small{display:block;font-size:15px;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--ink-soft);margin-top:6px}
+
+  /* ---------- faq ---------- */
+  .faq{background:var(--paper);padding:110px 0}
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
+  details{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:650;font-size:20px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .25s ease}
+  details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
+  details p{padding:0 0 24px;color:var(--ink-soft)}
+
+  footer{padding:48px 0;font-size:15px;color:var(--ink-soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (prefers-reduced-motion:reduce){
+    .t,.t .h,summary::after{transition:none}
+    .btn:hover,.btn:active{transform:none}
+  }
+  @media (max-width:900px){
+    .hero-grid,.recog-grid,.offer-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
+    .funnel{grid-template-columns:1fr 1fr;row-gap:40px}
+    .days{grid-template-columns:1fr}
+    .nav{margin-bottom:40px}
+  }
+  @media (max-width:520px){
+    body{font-size:17px}
+    .wrap{padding:0 20px}
+    .funnel{grid-template-columns:1fr}
+    .slot{grid-template-columns:88px 1fr}
+    .book{padding:36px 28px 28px 46px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Hoofdmenu">
+      <span class="logo"><i aria-hidden="true"></i>Fotochaos-gids</span>
+      <a class="small" href="#aanbod">Bekijk de gids</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <h1><span class="count" id="heroCount">14.382 foto's.</span> Eén fotoboek. Eén weekend.</h1>
+        <p class="lead">Je telefoon staat vol, en dat fotoboek komt er al jaren niet van. Deze gids neemt je stap voor stap mee: opruimen, kiezen, ordenen en bestellen. Zonder technische kennis.</p>
+        <a class="btn" href="#aanbod">Ik wil orde in mijn foto's</a>
+        <p class="hero-meta">Voor iPhone en Android, en voor elk fotoboekmerk.</p>
+      </div>
+
+      <div class="phone" aria-label="Animatie: een volle fotobibliotheek wordt opgeruimd tot een selectie favorieten">
+        <div class="screen">
+          <div class="screen-top"><b>Foto's</b><span id="rollCount">14.382 items</span></div>
+          <div class="roll" id="roll" aria-hidden="true"></div>
+          <div class="screen-bar"><span id="rollStatus">Alles door elkaar</span><button class="replay" id="replay" type="button">Speel opnieuw</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="recog" aria-labelledby="recog-h">
+  <div class="wrap recog-grid">
+    <div>
+      <h2 id="recog-h">Je wilt het wel. Je weet alleen niet waar je begint.</h2>
+      <p class="lead">Dat ligt niet aan jou. Een fotoboek maken zijn eigenlijk vier klussen die door elkaar lopen. Deze gids haalt ze uit elkaar.</p>
+    </div>
+    <div class="chat">
+      <div class="notice">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="8" width="22" height="12" rx="3" stroke="#fff" stroke-width="2"/><rect x="6" y="11" width="15" height="6" rx="1" fill="#EF476F"/></svg>
+        <div>Opslag bijna vol<small>Je kunt geen foto's meer maken.</small></div>
+      </div>
+      <div class="bubble">Ik ga echt een fotoboek maken van de kinderen. Volgend jaar.</div>
+      <div class="bubble me">Dat zei je vorig jaar ook 😄</div>
+      <div class="bubble">Ik open de app, zie al die foto's en klik hem weer weg.</div>
+    </div>
+  </div>
+</section>
+
+<section class="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <h2 id="method-h">Elke stap maakt de berg kleiner</h2>
+    <p class="lead">Je doet steeds één ding, in een vaste volgorde, en elke stap heeft een duidelijk eindpunt.</p>
+    <ol class="funnel">
+      <li>
+        <div class="num">14.382</div><span class="unit">foto's op je telefoon</span>
+        <h3>Opruimen</h3>
+        <p>Screenshots, dubbele foto's en WhatsApp-rommel in 30 minuten weg.</p>
+      </li>
+      <li>
+        <div class="num">9.140</div><span class="unit">foto's die er toe doen</span>
+        <h3>Kiezen</h3>
+        <p>Eén ronde, alleen hartjes geven, nooit terug. Zo twijfel je niet eindeloos.</p>
+      </li>
+      <li>
+        <div class="num">96</div><span class="unit">favorieten in één album</span>
+        <h3>Ordenen</h3>
+        <p>Een vaste albumstructuur, zodat je alles terugvindt en het opgeruimd blijft.</p>
+      </li>
+      <li>
+        <div class="num">1</div><span class="unit">fotoboek, besteld</span>
+        <h3>Opmaken</h3>
+        <p>Kant-en-klare indelingen voor een vakantieboek, jaarboek of kinderboek.</p>
+      </li>
+    </ol>
+    <p class="note">De aantallen zijn een voorbeeld. Bij jou kunnen ze anders zijn.</p>
+  </div>
+</section>
+
+<section class="weekend" aria-labelledby="weekend-h">
+  <div class="wrap">
+    <h2 id="weekend-h">Twee middagen. Meer is het niet.</h2>
+    <div class="days">
+      <div class="day">
+        <h3>Zaterdag</h3>
+        <div class="slot"><b>30 min</b><span>De grote opruimronde met de checklist</span></div>
+        <div class="slot"><b>2,5 uur</b><span>Een periode kiezen en hartjes geven</span></div>
+      </div>
+      <div class="day">
+        <h3>Zondag</h3>
+        <div class="slot"><b>1 uur</b><span>Albums aanmaken die blijven werken</span></div>
+        <div class="slot"><b>2 uur</b><span>Je fotoboek opmaken en bestellen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="aanbod" aria-labelledby="offer-h">
+  <div class="wrap offer-grid">
+    <div class="book" aria-hidden="true">
+      <div class="book-title">Ons jaar</div>
+      <div class="book-photo"></div>
+      <small>Jouw eerste fotoboek</small>
+    </div>
+    <div>
+      <h2 id="offer-h">De Fotochaos-gids</h2>
+      <p class="lead">Alles wat je nodig hebt om dit weekend nog te beginnen.</p>
+      <ul class="includes">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5s-7-4.3-7-9.2A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 7 2.3c0 4.9-7 9.2-7 9.2z" fill="#EF476F"/></svg><span>Stap-voor-stap gids voor iPhone en Android (PDF)</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5s-7-4.3-7-9.2A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 7 2.3c0 4.9-7 9.2-7 9.2z" fill="#EF476F"/></svg><span>Checklist "Opruimen in 30 minuten", om te printen</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5s-7-4.3-7-9.2A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 7 2.3c0 4.9-7 9.2-7 9.2z" fill="#EF476F"/></svg><span>Weekendplanning voor zaterdag en zondag</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5s-7-4.3-7-9.2A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 7 2.3c0 4.9-7 9.2-7 9.2z" fill="#EF476F"/></svg><span>Indelingsschema's voor drie soorten fotoboeken</span></li>
+      </ul>
+      <div class="buy">
+        <div class="price">€ 17<small>Eenmalig, direct te downloaden</small></div>
+        <a class="btn" href="#">Bestel de gids</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 id="faq-h">Goed om te weten</h2>
+    <div>
+      <details><summary>Moet ik handig zijn met technologie?</summary><p>Nee. Elke stap wordt uitgelegd met duidelijke voorbeelden, voor iPhone en voor Android.</p></details>
+      <details><summary>Welk fotoboekmerk moet ik gebruiken?</summary><p>Dat maakt niet uit. De gids werkt met elk merk; je kiest zelf waar je je boek laat drukken.</p></details>
+      <details><summary>Hoeveel tijd kost het echt?</summary><p>De gids is gemaakt voor één weekend: twee middagen van ongeveer drie uur. Je kunt het ook over een paar avonden verdelen.</p></details>
+      <details><summary>Raak ik geen foto's kwijt?</summary><p>Nee. Het eerste hoofdstuk zorgt dat je back-up aan staat voordat je iets verwijdert.</p></details>
+      <details><summary>Hoe krijg ik de gids?</summary><p>Direct na je bestelling krijg je een downloadlink in je mailbox.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Fotochaos-gids</span><a href="#aanbod">Bestel de gids</a></div>
+</footer>
+
+<script>
+(function(){
+  var roll=document.getElementById('roll');
+  var rollCount=document.getElementById('rollCount');
+  var status=document.getElementById('rollStatus');
+  var replay=document.getElementById('replay');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heart='<svg class="h" viewBox="0 0 20 20"><path d="M10 17.5s-7-4.3-7-9.2A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 7 2.3c0 4.9-7 9.2-7 9.2z" fill="#EF476F" stroke="#fff" stroke-width="1.6"/></svg>';
+  var hues=[[48,95,70],[14,85,68],[200,60,62],[160,40,58],[340,70,72],[28,70,55],[220,45,45],[95,35,55]];
+  var N=72, tiles=[];
+  // fixed pattern so it looks the same every time
+  var favs=[2,11,17,28,30,37,45,51,60,66];
+  var shots=[1,6,9,14,19,22,25,33,38,42,49,54,57,63,68,71];
+  var dups=[4,12,20,27,35,40,46,55,62,69];
+  for(var i=0;i<N;i++){
+    var d=document.createElement('div');
+    var k=favs.indexOf(i)>-1?'f':shots.indexOf(i)>-1?'s':dups.indexOf(i)>-1?'d':'k';
+    var c=hues[(i*5+Math.floor(i/8))%hues.length];
+    d.className='t';
+    d.style.background='linear-gradient('+(120+i*17%90)+'deg,hsl('+c[0]+' '+c[1]+'% '+(c[2]+10)+'%),hsl('+((c[0]+30)%360)+' '+c[1]+'% '+(c[2]-12)+'%))';
+    d.dataset.k=k;
+    if(k==='s') d.classList.add('shot');
+    d.innerHTML=heart;
+    roll.appendChild(d); tiles.push(d);
+  }
+  var fmt=function(n){return n.toLocaleString('nl-NL');};
+  var timers=[];
+  function count(from,to,ms){
+    if(reduce){set(to);return;}
+    var t0=performance.now();
+    function step(t){var p=Math.min(1,(t-t0)/ms);var e=1-Math.pow(1-p,3);set(Math.round(from+(to-from)*e));if(p<1)timers.push(requestAnimationFrame(step));}
+    timers.push(requestAnimationFrame(step));
+  }
+  function set(n){rollCount.textContent=fmt(n)+' items';}
+  function reset(){
+    timers.forEach(function(t){clearTimeout(t);cancelAnimationFrame(t);});timers=[];
+    tiles.forEach(function(t){t.classList.remove('gone','dim','fav');});
+    set(14382);status.textContent='Alles door elkaar';
+  }
+  function at(ms,fn){timers.push(setTimeout(fn,reduce?0:ms));}
+  function run(){
+    reset();
+    at(900,function(){status.textContent='Screenshots weg';tiles.forEach(function(t){if(t.dataset.k==='s')t.classList.add('gone');});count(14382,11920,900);});
+    at(2200,function(){status.textContent='Dubbele foto’s weg';tiles.forEach(function(t){if(t.dataset.k==='d')t.classList.add('gone');});count(11920,9140,900);});
+    at(3500,function(){status.textContent='Hartjes gegeven';tiles.forEach(function(t,i){if(t.dataset.k==='f')t.classList.add('fav');else if(t.dataset.k==='k')t.classList.add('dim');});count(9140,96,1200);});
+    at(4900,function(){status.textContent='96 favorieten, klaar voor je boek';});
+  }
+  replay.addEventListener('click',run);
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){run();io.disconnect();}},{threshold:.4});
+    io.observe(roll);
+  } else run();
+})();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Fotochaos naar Fotoboek</title>
 <meta name="description" content="De stap-voor-stap gids waarmee je duizenden foto's op je telefoon omtovert tot een prachtig fotoboek. In één weekend.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
